@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio · Community Manager & Creativo Digital</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue-deep: #030d1a;
+    --blue-dark: #071426;
+    --blue-mid: #0a2240;
+    --blue-electric: #0066ff;
+    --blue-bright: #1a8cff;
+    --blue-cyan: #00d4ff;
+    --blue-glow: #4db8ff;
+    --white: #f0f6ff;
+    --white-dim: rgba(240,246,255,0.6);
+    --white-ghost: rgba(240,246,255,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--blue-deep);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 12px; height: 12px;
+    background: var(--blue-cyan);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease;
+    mix-blend-mode: screen;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--blue-electric);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.25s ease, width 0.2s, height 0.2s;
+    transform: translate(-12px, -12px);
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.6;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; width: 100%;
+    padding: 24px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(3,13,26,0.95) 0%, transparent 100%);
+    backdrop-filter: blur(2px);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: var(--blue-cyan);
+    text-shadow: 0 0 20px var(--blue-cyan);
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--white-dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.3s, text-shadow 0.3s;
+  }
+  .nav-links a:hover {
+    color: var(--blue-cyan);
+    text-shadow: 0 0 12px var(--blue-cyan);
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 120px 48px 80px;
+    overflow: hidden;
+  }
+
+  /* GRID BG */
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,102,255,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,102,255,0.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    animation: gridPulse 6s ease-in-out infinite;
+  }
+
+  @keyframes gridPulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  /* GLOW ORBS */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    animation: orbFloat 8s ease-in-out infinite;
+  }
+  .orb-1 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,102,255,0.25), transparent 70%);
+    top: -100px; right: -100px;
+    animation-delay: 0s;
+  }
+  .orb-2 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,212,255,0.2), transparent 70%);
+    bottom: 100px; left: 10%;
+    animation-delay: -3s;
+  }
+  .orb-3 {
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(26,140,255,0.3), transparent 70%);
+    top: 40%; right: 25%;
+    animation-delay: -5s;
+  }
+
+  @keyframes orbFloat {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.05); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: var(--blue-cyan);
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeInUp 0.8s ease both;
+  }
+  .hero-tag::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--blue-cyan);
+    box-shadow: 0 0 8px var(--blue-cyan);
+  }
+
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(72px, 10vw, 140px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    background: linear-gradient(135deg, #ffffff 0%, #a8d8ff 40%, var(--blue-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: fadeInUp 0.8s 0.15s ease both;
+    filter: drop-shadow(0 0 40px rgba(0,212,255,0.3));
+  }
+
+  .hero-title {
+    font-size: clamp(18px, 2.5vw, 28px);
+    font-weight: 300;
+    color: var(--white-dim);
+    margin-top: 16px;
+    letter-spacing: 1px;
+    animation: fadeInUp 0.8s 0.3s ease both;
+  }
+  .hero-title span {
+    color: var(--blue-bright);
+    font-weight: 500;
+  }
+
+  .hero-desc {
+    max-width: 560px;
+    font-size: 16px;
+    line-height: 1.8;
+    color: var(--white-dim);
+    margin-top: 28px;
+    font-weight: 300;
+    animation: fadeInUp 0.8s 0.45s ease both;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+    animation: fadeInUp 0.8s 0.6s ease both;
+  }
+
+  .btn-primary {
+    padding: 14px 32px;
+    background: var(--blue-electric);
+    color: white;
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.3s;
+    box-shadow: 0 0 30px rgba(0,102,255,0.4);
+  }
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--blue-bright), var(--blue-cyan));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 50px rgba(0,212,255,0.5); }
+  .btn-primary:hover::before { opacity: 1; }
+  .btn-primary span { position: relative; z-index: 1; }
+
+  .btn-outline {
+    padding: 14px 32px;
+    background: transparent;
+    color: var(--white-dim);
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(0,102,255,0.4);
+    transition: border-color 0.3s, color 0.3s, box-shadow 0.3s;
+  }
+  .btn-outline:hover {
+    border-color: var(--blue-cyan);
+    color: var(--blue-cyan);
+    box-shadow: inset 0 0 20px rgba(0,212,255,0.05), 0 0 20px rgba(0,212,255,0.1);
+  }
+
+  /* LOCATION PILLS */
+  .location-bar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 48px;
+    animation: fadeInUp 0.8s 0.75s ease both;
+  }
+  .loc-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border: 1px solid rgba(0,102,255,0.3);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--blue-glow);
+    background: rgba(0,102,255,0.06);
+    backdrop-filter: blur(4px);
+  }
+  .loc-dot {
+    width: 6px; height: 6px;
+    background: var(--blue-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--blue-cyan);
+    animation: pulse 2s ease infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.7); }
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* SCROLL INDICATOR */
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    color: rgba(240,246,255,0.3);
+    text-transform: uppercase;
+    animation: fadeInUp 1s 1.2s ease both;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--blue-electric), transparent);
+    animation: scrollDown 2s ease infinite;
+  }
+  @keyframes scrollDown {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  /* SECTIONS */
+  section { padding: 100px 48px; position: relative; }
+
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: var(--blue-cyan);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 60px;
+    height: 1px;
+    background: var(--blue-cyan);
+    opacity: 0.5;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(48px, 7vw, 80px);
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+
+  /* SKILLS SECTION */
+  .skills-section {
+    background: linear-gradient(180deg, var(--blue-deep) 0%, var(--blue-dark) 50%, var(--blue-deep) 100%);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2px;
+    margin-top: 60px;
+    border: 1px solid rgba(0,102,255,0.15);
+  }
+
+  .skill-card {
+    padding: 36px 32px;
+    background: var(--blue-dark);
+    border: 1px solid transparent;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s, border-color 0.3s;
+    cursor: none;
+  }
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: linear-gradient(to bottom, var(--blue-electric), var(--blue-cyan));
+    transition: height 0.4s ease;
+  }
+  .skill-card:hover { background: var(--blue-mid); border-color: rgba(0,102,255,0.3); }
+  .skill-card:hover::before { height: 100%; }
+
+  .skill-icon {
+    font-size: 32px;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .skill-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .skill-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--white-dim);
+    font-weight: 300;
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    padding: 3px 8px;
+    border: 1px solid rgba(0,102,255,0.3);
+    color: var(--blue-glow);
+    text-transform: uppercase;
+  }
+
+  /* NICHO / CLIENTES */
+  .nicho-section { background: var(--blue-deep); }
+
+  .nicho-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 60px;
+  }
+
+  .nicho-card {
+    padding: 40px;
+    background: linear-gradient(135deg, var(--blue-dark) 0%, rgba(0,102,255,0.05) 100%);
+    border: 1px solid rgba(0,102,255,0.2);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .nicho-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at bottom right, rgba(0,212,255,0.06), transparent 60%);
+    pointer-events: none;
+  }
+  .nicho-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,102,255,0.15); }
+
+  .nicho-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    line-height: 1;
+    color: rgba(0,102,255,0.15);
+    position: absolute;
+    top: 16px; right: 24px;
+  }
+  .nicho-icon { font-size: 28px; margin-bottom: 16px; }
+  .nicho-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 1px;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .nicho-desc {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--white-dim);
+    font-weight: 300;
+  }
+
+  /* CIUDADES / EXPERIENCIA */
+  .ciudades-section {
+    background: var(--blue-dark);
+    overflow: hidden;
+  }
+
+  .ciudades-flex {
+    display: flex;
+    gap: 32px;
+    margin-top: 60px;
+    align-items: flex-start;
+  }
+
+  .ciudad-big {
+    flex: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .ciudad-card {
+    padding: 32px;
+    border: 1px solid rgba(0,102,255,0.2);
+    background: rgba(0,102,255,0.04);
+    position: relative;
+    transition: border-color 0.3s;
+  }
+  .ciudad-card.featured {
+    border-color: rgba(0,212,255,0.4);
+    background: rgba(0,212,255,0.04);
+  }
+  .ciudad-card:hover { border-color: var(--blue-electric); }
+
+  .ciudad-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ciudad-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 8px;
+    padding: 3px 8px;
+    background: var(--blue-electric);
+    color: white;
+    letter-spacing: 1px;
+    vertical-align: middle;
+  }
+  .ciudad-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--white-dim);
+    margin-top: 8px;
+    font-weight: 300;
+  }
+
+  .freelance-panel {
+    flex: 1;
+    padding: 40px 32px;
+    background: linear-gradient(135deg, rgba(0,102,255,0.12), rgba(0,212,255,0.06));
+    border: 1px solid rgba(0,212,255,0.3);
+    position: sticky;
+    top: 120px;
+  }
+  .freelance-panel h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: var(--blue-cyan);
+    margin-bottom: 16px;
+  }
+  .freelance-panel p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--white-dim);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .freelance-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .freelance-list li {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--blue-glow);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .freelance-list li::before {
+    content: '▸';
+    color: var(--blue-cyan);
+  }
+
+  /* ARQUITECTURA */
+  .arq-section { background: var(--blue-deep); }
+  .arq-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    margin-top: 60px;
+    align-items: center;
+  }
+  .arq-visual {
+    position: relative;
+    height: 320px;
+  }
+  .arq-geo {
+    position: absolute;
+    border: 1px solid rgba(0,102,255,0.3);
+  }
+  .arq-geo-1 {
+    width: 200px; height: 200px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(0deg);
+    animation: rotateGeo 20s linear infinite;
+  }
+  .arq-geo-2 {
+    width: 140px; height: 140px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(15deg);
+    border-color: rgba(0,212,255,0.4);
+    animation: rotateGeo 14s linear infinite reverse;
+  }
+  .arq-geo-3 {
+    width: 260px; height: 260px;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) rotate(-10deg);
+    border-color: rgba(0,102,255,0.15);
+    animation: rotateGeo 30s linear infinite;
+  }
+  .arq-dot {
+    width: 8px; height: 8px;
+    background: var(--blue-cyan);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 20px var(--blue-cyan), 0 0 40px var(--blue-electric);
+  }
+  @keyframes rotateGeo {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+  .arq-text p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: var(--white-dim);
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .arq-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  /* STATS */
+  .stats-bar {
+    background: linear-gradient(90deg, var(--blue-dark), rgba(0,102,255,0.1), var(--blue-dark));
+    border-top: 1px solid rgba(0,102,255,0.2);
+    border-bottom: 1px solid rgba(0,102,255,0.2);
+    padding: 48px;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 56px;
+    line-height: 1;
+    background: linear-gradient(135deg, white, var(--blue-cyan));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--white-dim);
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--blue-dark);
+    text-align: center;
+  }
+  .contact-section .section-label { justify-content: center; }
+  .contact-section .section-label::after { display: none; }
+  .contact-section .section-label::before {
+    content: '';
+    max-width: 60px;
+    height: 1px;
+    background: var(--blue-cyan);
+    opacity: 0.5;
+  }
+  .contact-subtitle {
+    font-size: 18px;
+    color: var(--white-dim);
+    font-weight: 300;
+    max-width: 480px;
+    margin: 16px auto 48px;
+    line-height: 1.7;
+  }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 28px;
+    border: 1px solid rgba(0,102,255,0.3);
+    color: var(--white-dim);
+    text-decoration: none;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    background: rgba(0,102,255,0.04);
+  }
+  .contact-link:hover {
+    border-color: var(--blue-cyan);
+    color: var(--blue-cyan);
+    background: rgba(0,212,255,0.06);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(0,212,255,0.1);
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    overflow: hidden;
+    border-top: 1px solid rgba(0,102,255,0.15);
+    border-bottom: 1px solid rgba(0,102,255,0.15);
+    padding: 16px 0;
+    background: rgba(0,102,255,0.03);
+  }
+  .ticker {
+    display: flex;
+    gap: 48px;
+    animation: ticker 25s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: rgba(0,102,255,0.5);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .ticker-item::after {
+    content: '✦';
+    color: var(--blue-cyan);
+    opacity: 0.6;
+    font-size: 12px;
+  }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 32px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(0,102,255,0.15);
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  footer p {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: rgba(240,246,255,0.3);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 3px;
+    color: rgba(0,102,255,0.4);
+  }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(0,102,255,0.3), transparent);
+    margin: 0;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 20px 24px; }
+    .nav-links { display: none; }
+    section { padding: 70px 24px; }
+    .hero { padding: 100px 24px 60px; }
+    .nicho-grid { grid-template-columns: 1fr; }
+    .ciudades-flex { flex-direction: column; }
+    .freelance-panel { position: static; }
+    .arq-inner { grid-template-columns: 1fr; }
+    .arq-visual { display: none; }
+    .stats-bar { padding: 32px 24px; }
+    footer { padding: 24px; flex-direction: column; text-align: center; }
+  }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">CM · PORTAFOLIO</div>
+  <div class="nav-links">
+    <a href="#habilidades">Habilidades</a>
+    <a href="#nicho">Nichos</a>
+    <a href="#ciudades">Ciudades</a>
+    <a href="#arquitectura">+Skills</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-tag">Community Manager · Creativo Digital · Venezuela</div>
+    <h1 class="hero-name">CREATIVO<br>DIGITAL</h1>
+    <p class="hero-title">
+      <span>Community Manager</span> &amp; Estratega de Contenido Full Stack
+    </p>
+    <p class="hero-desc">
+      No solo gestiono redes. <strong>Construyo ecosistemas digitales completos</strong>: desde el concepto y el copy hasta la cámara, la edición de video, la fotografía y la estrategia de social media. Un solo profesional. Toda la producción.
+    </p>
+    <div class="hero-ctas">
+      <a href="#nicho" class="btn-primary"><span>Ver mi trabajo</span></a>
+      <a href="#contacto" class="btn-outline">Hablemos</a>
+    </div>
+    <div class="location-bar">
+      <div class="loc-pill"><span class="loc-dot"></span> Caracas, VE</div>
+      <div class="loc-pill"><span class="loc-dot"></span> Maracay, VE</div>
+      <div class="loc-pill"><span class="loc-dot"></span> Valencia, VE</div>
+      <div class="loc-pill"><span class="loc-dot"></span> Freelance · Remote</div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <span class="ticker-item">Community Management</span>
+    <span class="ticker-item">Copywriting</span>
+    <span class="ticker-item">Video Editing</span>
+    <span class="ticker-item">Fotografía</span>
+    <span class="ticker-item">Social Media Strategy</span>
+    <span class="ticker-item">Camarografía</span>
+    <span class="ticker-item">Branding Visual</span>
+    <span class="ticker-item">Reels &amp; Shorts</span>
+    <span class="ticker-item">Community Management</span>
+    <span class="ticker-item">Copywriting</span>
+    <span class="ticker-item">Video Editing</span>
+    <span class="ticker-item">Fotografía</span>
+    <span class="ticker-item">Social Media Strategy</span>
+    <span class="ticker-item">Camarografía</span>
+    <span class="ticker-item">Branding Visual</span>
+    <span class="ticker-item">Reels &amp; Shorts</span>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item reveal">
+    <div class="stat-num">3+</div>
+    <div class="stat-label">Ciudades activas</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">360°</div>
+    <div class="stat-label">Producción digital</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">Nichos de mercado</div>
+  </div>
+  <div class="stat-item reveal">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Contenido original</div>
+  </div>
+</div>
+
+<!-- HABILIDADES -->
+<section class="skills-section" id="habilidades">
+  <div class="section-label">Lo que hago</div>
+  <h2 class="section-title reveal">ARSENAL<br><span style="color:var(--blue-bright)">DIGITAL</span></h2>
+
+  <div class="skills-grid reveal">
+    <div class="skill-card">
+      <span class="skill-icon">✍️</span>
+      <div class="skill-name">Copywriting</div>
+      <div class="skill-desc">Textos que venden, conectan y posicionan. Desde captions hasta guiones para video, copy de anuncios y storytelling de marca.</div>
+      <div class="skill-tags">
+        <span class="tag">Copy de ads</span>
+        <span class="tag">Captions</span>
+        <span class="tag">Storytelling</span>
+        <span class="tag">Guiones</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-icon">📱</span>
+      <div class="skill-name">Community Management</div>
+      <div class="skill-desc">Gestión completa de cuentas: planificación editorial, interacción con audiencia, crecimiento orgánico y análisis de métricas.</div>
+      <div class="skill-tags">
+        <span class="tag">Instagram</span>
+        <span class="tag">TikTok</span>
+        <span class="tag">Facebook</span>
+        <span class="tag">LinkedIn</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-icon">🎬</span>
+      <div class="skill-name">Edición de Video</div>
+      <div class="skill-desc">Reels, Shorts, contenido de marca y publicidad. Edición con ritmo, motion graphics y adaptación a múltiples formatos y plataformas.</div>
+      <div class="skill-tags">
+        <span class="tag">Reels</span>
+        <span class="tag">TikTok</span>
+        <span class="tag">YouTube</span>
+        <span class="tag">Ads</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-icon">📸</span>
+      <div class="skill-name">Fotografía</div>
+      <div class="skill-desc">Sesiones de producto, lifestyle, eventos y contenido de marca. Fotografía con ojo editorial para destacar en el feed.</div>
+      <div class="skill-tags">
+        <span class="tag">Producto</span>
+        <span class="tag">Lifestyle</span>
+        <span class="tag">Eventos</span>
+        <span class="tag">Retrato</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-icon">🎥</span>
+      <div class="skill-name">Camarografía</div>
+      <div class="skill-desc">Operación de cámara en campo para eventos, publicidad, contenido corporativo y piezas para redes sociales.</div>
+      <div class="skill-tags">
+        <span class="tag">Corporativo</span>
+        <span class="tag">Publicidad</span>
+        <span class="tag">Eventos</span>
+        <span class="tag">Social Content</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <span class="skill-icon">📊</span>
+      <div class="skill-name">Social Media Strategy</div>
+      <div class="skill-desc">Estrategia completa: análisis de competencia, calendarización, definición de tono de marca y reportes de resultados.</div>
+      <div class="skill-tags">
+        <span class="tag">Estrategia</span>
+        <span class="tag">Analítica</span>
+        <span class="tag">Calendarios</span>
+        <span class="tag">Branding</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- NICHOS -->
+<section class="nicho-section" id="nicho">
+  <div class="section-label">Mercados objetivo</div>
+  <h2 class="section-title reveal">NICHOS<br><span style="color:var(--blue-bright)">IDEALES</span></h2>
+
+  <div class="nicho-grid">
+    <div class="nicho-card reveal">
+      <div class="nicho-number">01</div>
+      <div class="nicho-icon">🍽️</div>
+      <div class="nicho-title">Gastronomía y Restaurantes</div>
+      <div class="nicho-desc">Fotografía de platos, videos del proceso, historias detrás del chef. El sector food es visual por naturaleza y necesita contenido diario que active hambre y conversión.</div>
+    </div>
+
+    <div class="nicho-card reveal">
+      <div class="nicho-number">02</div>
+      <div class="nicho-icon">🏥</div>
+      <div class="nicho-title">Salud y Bienestar</div>
+      <div class="nicho-desc">Clínicas, centros médicos, estética, psicología y fitness. Contenido que genera confianza, educa a la audiencia y humaniza la marca de salud.</div>
+    </div>
+
+    <div class="nicho-card reveal">
+      <div class="nicho-number">03</div>
+      <div class="nicho-icon">🏗️</div>
+      <div class="nicho-title">Construcción y Real Estate</div>
+      <div class="nicho-desc">Proyectos inmobiliarios, constructoras y servicios de diseño de interiores. Contenido que muestra el proceso, los espacios y el valor de cada proyecto.</div>
+    </div>
+
+    <div class="nicho-card reveal">
+      <div class="nicho-number">04</div>
+      <div class="nicho-icon">👗</div>
+      <div class="nicho-title">Moda y Lifestyle</div>
+      <div class="nicho-desc">Marcas de ropa, accesorios, belleza y estilo de vida. Sesiones de fotos editoriales, Reels estéticos y storytelling de producto que convierte seguidores en clientes.</div>
+    </div>
+
+    <div class="nicho-card reveal">
+      <div class="nicho-number">05</div>
+      <div class="nicho-icon">🎓</div>
+      <div class="nicho-title">Educación y Servicios Profesionales</div>
+      <div class="nicho-desc">Academias, cursos, consultores, abogados, contadores. Posicionamiento de autoridad, contenido educativo y generación de leads calificados a través de redes.</div>
+    </div>
+
+    <div class="nicho-card reveal">
+      <div class="nicho-number">06</div>
+      <div class="nicho-icon">🎉</div>
+      <div class="nicho-title">Eventos y Entretenimiento</div>
+      <div class="nicho-desc">Cobertura de eventos, aftermovies, contenido en vivo. Camarografía + edición + community en un solo paquete para maximizar el impacto de cada evento.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CIUDADES -->
+<section class="ciudades-section" id="ciudades">
+  <div class="section-label">Presencia geográfica</div>
+  <h2 class="section-title reveal">DONDE<br><span style="color:var(--blue-bright)">OPERO</span></h2>
+
+  <div class="ciudades-flex">
+    <div class="ciudad-big">
+      <div class="ciudad-card featured reveal">
+        <div class="ciudad-name">
+          Caracas
+          <span class="ciudad-badge">HUB PRINCIPAL</span>
+        </div>
+        <div class="ciudad-desc">
+          Capital y epicentro del marketing digital venezolano. Trabajo con marcas del sector privado, restaurantes de alta cocina, clínicas privadas y empresas de servicios en las principales zonas comerciales de la ciudad.
+        </div>
+      </div>
+
+      <div class="ciudad-card reveal">
+        <div class="ciudad-name">Maracay</div>
+        <div class="ciudad-desc">
+          Ciudad industrial y comercial con un sector gastronómico y de servicios en expansión. Presencia activa gestionando cuentas de pequeñas y medianas empresas locales que buscan escalar su presencia digital.
+        </div>
+      </div>
+
+      <div class="ciudad-card reveal">
+        <div class="ciudad-name">Valencia</div>
+        <div class="ciudad-desc">
+          Centro industrial del país con un ecosistema empresarial robusto. Trabajo con marcas establecidas, comercios y proyectos de comunicación corporativa en la región centro-norte costera.
+        </div>
+      </div>
+    </div>
+
+    <div class="freelance-panel reveal">
+      <h3>🌐 Freelance<br>& Remote</h3>
+      <p>
+        Mi modelo de trabajo freelance me permite operar sin fronteras geográficas. Gestiono clientes de forma remota con la misma calidad y compromiso que en presencia física.
+      </p>
+      <p>
+        Entregas digitales puntuales, comunicación fluida por WhatsApp/Telegram y reportes mensuales para que siempre tengas el control de tu marca.
+      </p>
+      <ul class="freelance-list">
+        <li>Gestión mensual de redes</li>
+        <li>Paquetes de contenido mensuales</li>
+        <li>Consultoría de estrategia digital</li>
+        <li>Edición de video a distancia</li>
+        <li>Copywriting y guiones</li>
+        <li>Auditorías de cuentas</li>
+        <li>Asesoría de marca personal</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ARQUITECTURA -->
+<section class="arq-section" id="arquitectura">
+  <div class="section-label">Ventaja diferencial</div>
+  <h2 class="section-title reveal">MENTALIDAD<br><span style="color:var(--blue-bright)">ARQUITECTÓNICA</span></h2>
+
+  <div class="arq-inner">
+    <div class="arq-text reveal">
+      <p>
+        Soy estudiante de <strong>Arquitectura</strong> y eso cambia todo. Mientras otros crean contenido de forma intuitiva, yo lo <strong>diseño con estructura</strong>: composición visual, jerarquía, ritmo, equilibrio y proporción son parte de mi ADN creativo.
+      </p>
+      <p>
+        La arquitectura me enseñó a pensar en sistemas, en cómo cada pieza individual construye un todo coherente. Así gestiono cada cuenta: como un proyecto de diseño donde la marca es el edificio y el contenido, su fachada.
+      </p>
+      <div class="arq-skills">
+        <span class="tag">Composición visual</span>
+        <span class="tag">Diseño de feeds</span>
+        <span class="tag">Coherencia estética</span>
+        <span class="tag">Pensamiento sistémico</span>
+        <span class="tag">AutoCAD</span>
+        <span class="tag">Diseño 2D/3D</span>
+        <span class="tag">Presentación de proyectos</span>
+        <span class="tag">Branding espacial</span>
+      </div>
+    </div>
+
+    <div class="arq-visual">
+      <div class="arq-geo arq-geo-3"></div>
+      <div class="arq-geo arq-geo-1"></div>
+      <div class="arq-geo arq-geo-2"></div>
+      <div class="arq-dot"></div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER 2 -->
+<div class="ticker-wrap">
+  <div class="ticker" style="animation-direction: reverse;">
+    <span class="ticker-item">Caracas</span>
+    <span class="ticker-item">Maracay</span>
+    <span class="ticker-item">Valencia</span>
+    <span class="ticker-item">Instagram</span>
+    <span class="ticker-item">TikTok</span>
+    <span class="ticker-item">YouTube</span>
+    <span class="ticker-item">Facebook</span>
+    <span class="ticker-item">LinkedIn</span>
+    <span class="ticker-item">Caracas</span>
+    <span class="ticker-item">Maracay</span>
+    <span class="ticker-item">Valencia</span>
+    <span class="ticker-item">Instagram</span>
+    <span class="ticker-item">TikTok</span>
+    <span class="ticker-item">YouTube</span>
+    <span class="ticker-item">Facebook</span>
+    <span class="ticker-item">LinkedIn</span>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contacto">
+  <div class="section-label" style="justify-content:center;">¿Trabajamos juntos?</div>
+  <h2 class="section-title reveal">HABLEMOS</h2>
+  <p class="contact-subtitle reveal">
+    ¿Tu marca necesita presencia digital real? Soy una sola persona con capacidad de producción completa. Sin intermediarios. Sin agencias. <strong>Directo y efectivo.</strong>
+  </p>
+  <div class="contact-links reveal">
+    <a href="https://instagram.com" class="contact-link">📸 Instagram</a>
+    <a href="https://wa.me/58XXXXXXXXXX" class="contact-link">💬 WhatsApp</a>
+    <a href="mailto:tucorreo@email.com" class="contact-link">✉️ Email</a>
+    <a href="https://linkedin.com" class="contact-link">💼 LinkedIn</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">CM · PORTAFOLIO</div>
+  <p>© 2025 · Community Manager · Venezuela · Todos los derechos reservados</p>
+  <p>Caracas · Maracay · Valencia · Remote</p>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 6}px, ${my - 6}px)`;
+  });
+
+  function animRing() {
+    rx += (mx - rx - 18) * 0.15;
+    ry += (my - ry - 18) * 0.15;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  document.querySelectorAll('a, button, .skill-card, .nicho-card').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.transform += ' scale(2)';
+      ring.style.width = '60px';
+      ring.style.height = '60px';
+    });
+    el.addEventListener('mouseleave', () => {
+      ring.style.width = '36px';
+      ring.style.height = '36px';
+    });
+  });
+
+  // REVEAL ON SCROLL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // COUNTER ANIMATION
+  const counters = document.querySelectorAll('.stat-num');
+  const cObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !e.target.dataset.animated) {
+        e.target.dataset.animated = true;
+        // Just a visual pop
+        e.target.style.transition = 'transform 0.5s cubic-bezier(.34,1.56,.64,1)';
+        e.target.style.transform = 'scale(1.1)';
+        setTimeout(() => { e.target.style.transform = 'scale(1)'; }, 300);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => cObs.observe(el));
+</script>
+</body>
+</html>
